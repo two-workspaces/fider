@@ -4,5 +4,6 @@
   "description": "Feedback board: collect, vote on and prioritise feature requests",
   "category": "Other",
   "image": "https://raw.githubusercontent.com/two-workspaces/fider/main/icon.png",
-  "id": "c24694d1-ebb0-47e4-9c3c-d010f6e3062b"
+  "id": "c24694d1-ebb0-47e4-9c3c-d010f6e3062b",
+  "published": true
 }
