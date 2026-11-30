@@ -1,0 +1,153 @@
+{
+  "services": {
+    "b48e1a03-6de9-4958-877f-4d927cbb28f1": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/fider/main/icon.png",
+      "name": "Fider",
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/_health",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/fider",
+        "rootDirectory": null
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "3000",
+          "description": "Port Fider listens on; the Railway domain points here. Leave it at 3000.",
+          "isOptional": false
+        },
+        "BOARD_NAME": {
+          "defaultValue": "Feedback",
+          "description": "Name of your feedback board, set on the first boot. Change it later under Site Settings.",
+          "isOptional": false
+        },
+        "ADMIN_EMAIL": {
+          "defaultValue": "admin@example.com",
+          "description": "Email of the administrator, created on the first boot. Change it to yours before deploying: you sign in with it.",
+          "isOptional": false
+        },
+        "ADMIN_NAME": {
+          "defaultValue": "Admin",
+          "description": "Display name of the administrator, used on the first boot.",
+          "isOptional": false
+        },
+        "BASE_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Address people open Fider at, used in links and emails. Set it to your custom domain when you add one.",
+          "isOptional": false
+        },
+        "JWT_SECRET": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs sign-in sessions. Generated; keep it secret.",
+          "isOptional": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "postgres://${{Postgres.POSTGRES_USER}}:${{Postgres.POSTGRES_PASSWORD}}@${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/${{Postgres.POSTGRES_DB}}",
+          "description": "Postgres over the private network; leave as is.",
+          "isOptional": false
+        },
+        "EMAIL_NOREPLY": {
+          "defaultValue": "noreply@${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Sender address of Fider's emails. With Mailgun, use an address on your Mailgun domain.",
+          "isOptional": false
+        },
+        "EMAIL_MAILGUN_API": {
+          "defaultValue": "",
+          "description": "Optional: Mailgun API key. Mailgun's HTTP API works on every Railway plan. Without Mailgun or SMTP, emails (sign-in codes too) are written to the deploy logs.",
+          "isOptional": true
+        },
+        "EMAIL_MAILGUN_DOMAIN": {
+          "defaultValue": "",
+          "description": "Optional: the domain you send from in Mailgun, for example mg.example.com.",
+          "isOptional": true
+        },
+        "EMAIL_MAILGUN_REGION": {
+          "defaultValue": "US",
+          "description": "Optional: US or EU, where your Mailgun account lives.",
+          "isOptional": true
+        },
+        "EMAIL_SMTP_HOST": {
+          "defaultValue": "",
+          "description": "Optional: SMTP server, used when no Mailgun key is set. Railway allows outbound SMTP on the Pro plan only.",
+          "isOptional": true
+        },
+        "EMAIL_SMTP_PORT": {
+          "defaultValue": "587",
+          "description": "Optional: SMTP port.",
+          "isOptional": true
+        },
+        "EMAIL_SMTP_USERNAME": {
+          "defaultValue": "",
+          "description": "Optional: SMTP user name.",
+          "isOptional": true
+        },
+        "EMAIL_SMTP_PASSWORD": {
+          "defaultValue": "",
+          "description": "Optional: SMTP password.",
+          "isOptional": true
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:3000": {
+            "port": 3000
+          }
+        },
+        "tcpProxies": {}
+      },
+      "volumeMounts": {}
+    },
+    "eebb8fa5-cf97-4057-a5e7-caadd1500011": {
+      "icon": "https://devicons.railway.app/i/postgresql.svg",
+      "name": "Postgres",
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "ghcr.io/railwayapp-templates/postgres-ssl:16"
+      },
+      "variables": {
+        "POSTGRES_DB": {
+          "defaultValue": "fider",
+          "description": "Database name",
+          "isOptional": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "fider",
+          "description": "Database user",
+          "isOptional": false
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database password",
+          "isOptional": false
+        },
+        "PGDATA": {
+          "defaultValue": "/var/lib/postgresql/data/pgdata",
+          "description": "Data subdirectory, which keeps Postgres happy on Railway volumes",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Time for Postgres to shut down cleanly on redeploy",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "eebb8fa5-cf97-4057-a5e7-caadd1500011": {
+          "mountPath": "/var/lib/postgresql/data"
+        }
+      }
+    }
+  }
+}
