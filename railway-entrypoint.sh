@@ -16,9 +16,7 @@ case "${BASE_URL:-}" in
   http://?*|https://?*) BASE_URL="${BASE_URL%/}" ;;
   *) notice "BASE_URL must be the address people open Fider at, starting with https://, for example https://\${{RAILWAY_PUBLIC_DOMAIN}}. It is \"${BASE_URL:-}\"." ;;
 esac
-ADMIN_EMAIL="$(printf '%s' "${ADMIN_EMAIL:-}" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')"
-[[ "$ADMIN_EMAIL" =~ ^[^@]+@[^@]+\.[^@]+$ ]] || notice "ADMIN_EMAIL must be an email address; it is \"$ADMIN_EMAIL\". The administrator signs in with it."
-export BASE_URL ADMIN_EMAIL HOST_MODE=single SIGNUP_DISABLED=true
+export BASE_URL HOST_MODE=single SIGNUP_DISABLED=true
 export EMAIL_NOREPLY="${EMAIL_NOREPLY:-noreply@${RAILWAY_PUBLIC_DOMAIN:-example.com}}"
 
 # Email: Mailgun's HTTP API works on every Railway plan; SMTP only on Pro, since Railway
@@ -50,6 +48,10 @@ done
 
 # First boot only: the board and its administrator. Later boots leave both alone, so
 # changing these variables afterwards changes nothing (use Fider's own settings).
+has_board="$(psql "$DATABASE_URL" -XAtqc 'select count(*) from tenants' 2>/dev/null)"
+if [ "$has_board" = "0" ]; then
+ADMIN_EMAIL="$(printf '%s' "${ADMIN_EMAIL:-}" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')"
+[[ "$ADMIN_EMAIL" =~ ^[^@]+@[^@]+\.[^@]+$ ]] || notice "ADMIN_EMAIL must be an email address; it is \"$ADMIN_EMAIL\". The administrator signs in with it, and the board is created once it is fixed."
 STAMP="$(head -c 96 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 64)"
 created="$(psql "$DATABASE_URL" -XAtq -v ON_ERROR_STOP=1 \
   -v board="${BOARD_NAME:-Feedback}" -v locale="${LOCALE:-en}" -v aname="${ADMIN_NAME:-Admin}" \
@@ -71,6 +73,7 @@ SQL
 )" || notice "Creating the board and its administrator failed; the deploy logs show why."
 if [ -n "$created" ]; then
   echo "railway: created the board \"${BOARD_NAME:-Feedback}\" with administrator $ADMIN_EMAIL; sign in at $BASE_URL/signin with that email"
+fi
 fi
 
 exec ./fider "$@"
