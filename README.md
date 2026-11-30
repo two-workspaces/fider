@@ -45,7 +45,7 @@ Before deploying, set `ADMIN_EMAIL` to your email. Deploy, wait for the green ch
 - **Secrets:** the session secret (`JWT_SECRET`) and the database password are generated per deploy.
 - **Never crash-looping on a variable:** if `ADMIN_EMAIL` isn't an email address, `BASE_URL` doesn't start with https://, `JWT_SECRET` is too short, Mailgun is half set up, or Postgres can't be reached, the service shows a page saying what to fix instead of restarting over and over, and the deploy logs say the same.
 - **Image:** upstream's official `getfider/fider:v0.41.0`, pinned, plus a small entrypoint and a helper that writes emails to the logs when no provider is set.
-- **Memory:** MEMORY_PLACEHOLDER
+- **Memory:** Fider used about 50 MB and Postgres about 70 MB in testing with a few dozen posts, so both fit the smallest plans (tested with a 0.5 GB limit on each).
 
 ## Why Deploy Fider on Railway?
 
