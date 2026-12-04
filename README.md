@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/feedback-board?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=fider)
 
-Fider is an open-source feedback board. Your users post ideas and feature requests, vote on them and comment, and you reply, merge duplicates, tag them and set a status (planned, started, completed, declined) so everyone can see what is coming. It is a self-hosted alternative to Canny, UserVoice and Productboard portals. This template runs Fider 0.41.0 on Railway with Postgres, the board and its administrator ready on the first boot.
+[Fider](https://github.com/getfider/fider) is an open-source feedback board. Your users post ideas and feature requests, vote on them and comment, and you reply, merge duplicates, tag them and set a status (planned, started, completed, declined) so everyone can see what is coming. It is a self-hosted alternative to Canny, UserVoice and Productboard portals. This template runs Fider 0.41.0 on Railway with Postgres, the board and its administrator ready on the first boot.
 
 This is a community template, not made or supported by the Fider authors.
 
