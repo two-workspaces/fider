@@ -36,7 +36,7 @@ Before deploying, set `ADMIN_EMAIL` to your email. Deploy, wait for the green ch
 ### Deployment Dependencies
 
 - [Fider on GitHub](https://github.com/getfider/fider)
-- [Fider documentation](https://fider.io/docs)
+- [Fider documentation](https://docs.fider.io/)
 - [Template source](https://github.com/two-workspaces/fider)
 
 ### Implementation Details
