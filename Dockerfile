@@ -11,7 +11,7 @@ WORKDIR /src
 COPY railway-helper/ .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o /railway-helper .
 
-FROM getfider/fider:v0.41.0
+FROM getfider/fider:v0.42.0
 RUN apt-get update \
     && apt-get install -y --no-install-recommends postgresql-client \
     && rm -rf /var/lib/apt/lists/*
